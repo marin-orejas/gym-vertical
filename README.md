@@ -24,9 +24,8 @@ Ovaj projekt pokriva domenu sustava za upravljanje teretanom koji bilježi dolas
 Zahtjevi su večinom jednostavni gdje se, na primjer, ispisuje excel tablica, dodaje novi korisnik, dodjeljuje status 'zlatni član' i sl.
 
 ## Zadatak
-(U root repozitorija učitajte zadatak koji ste dobili i potom ovdje stavite link na njegovo otvaranje!)
+https://github.com/foivz/pi2023-zadace-morejas21/blob/master/Korisni%C4%8Dki%20zahtjevi%20-%20Teretana.pdf
 
 ## Resursi
-(Zadaće je obvezno predati u obliku Wiki stranica na ovom repozitoriju. Slike i druge artefakte koje ćete koristiti na wiki stranicama smjestite u mapu dokumentacije u repozitoriju!)
 
 Svi resursi nalaze se u mapi _Documentation_.
