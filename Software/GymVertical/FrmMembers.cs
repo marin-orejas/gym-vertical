@@ -1,4 +1,6 @@
-﻿using System;
+﻿using GymVertical.Models;
+using GymVertical.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +17,17 @@ namespace GymVertical
         public FrmMembers()
         {
             InitializeComponent();
+        }
+
+        private void FrmMembers_Load(object sender, EventArgs e)
+        {
+            ShowMembers();
+        }
+
+        private void ShowMembers()
+        {
+            List<Member> members = MemberRepository.GetMembers();
+            dgvMembers.DataSource = members;
         }
     }
 }
