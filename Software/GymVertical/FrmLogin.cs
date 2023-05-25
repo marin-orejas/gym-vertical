@@ -37,8 +37,10 @@ namespace GymVertical
             {
                 if (txtUsername.Text == username && txtPassword.Text == password)
                 {
-                    MessageBox.Show("Dobrodošli!", "Prijavljeni ste",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    FrmMembers frmMembers = new FrmMembers();
+                    Hide();
+                    frmMembers.ShowDialog();
+                    Close();                
                 }
                 else
                 {
