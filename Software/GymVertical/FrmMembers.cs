@@ -29,5 +29,16 @@ namespace GymVertical
             List<Member> members = MemberRepository.GetMembers();
             dgvMembers.DataSource = members;
         }
+
+        private void btnUpdateMember_Click(object sender, EventArgs e)
+        {
+            Member selectedMember = dgvMembers.CurrentRow.DataBoundItem as Member;
+            if (selectedMember != null)
+            {
+                FrmDetails frmDetails = new FrmDetails(selectedMember);
+                frmDetails.ShowDialog();
+            }
+
+        }
     }
 }
