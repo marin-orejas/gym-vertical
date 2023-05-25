@@ -14,7 +14,7 @@ namespace GymVertical.Repositories
         public static Member GetMember(int id)
         {
             Member member = null;
-            string sql = $"SELECT * FROM Members WHERE OIB = {id}";
+            string sql = $"SELECT * FROM MembersCard WHERE BrojKartice = {id}";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
             if (reader.HasRows)
@@ -30,7 +30,7 @@ namespace GymVertical.Repositories
         public static List<Member> GetMembers()
         {
             List<Member> members = new List<Member>();
-            string sql = "SELECT * FROM Members";
+            string sql = "SELECT * FROM MembersCard";
             DB.OpenConnection();
             var reader = DB.GetDataReader(sql);
             while (reader.Read())
@@ -45,16 +45,25 @@ namespace GymVertical.Repositories
 
         private static Member CreateObject(SqlDataReader reader)
         {
-            int oib = int.Parse(reader["OIB"].ToString());
+            int brojKartice = int.Parse(reader["BrojKartice"].ToString());
             string firstName = reader["Ime"].ToString();
             string lastName = reader["Prezime"].ToString();
-            var student = new Member
+            string mjestoStanovanja = reader["MjestoStanovanja"].ToString();
+            string brojMobitela = reader["BrojMobitela"].ToString();
+            string statusZlatniClan = reader["StatusZlatniClan"].ToString();
+            string pogodnosti = reader["Pogodnost"].ToString();
+
+            var member = new Member
             {
-                OIB = oib,
-                FirstName = firstName,
-                LastName = lastName
+                BrojKartice = brojKartice,
+                Ime = firstName,
+                Prezime = lastName,
+                MjestoStanovanja = mjestoStanovanja,
+                BrojMobitela = brojMobitela,
+                StatusZlatniClan = statusZlatniClan,
+                Pogodnost = pogodnosti
             };
-            return student;
+            return member;
         }
 
     }
