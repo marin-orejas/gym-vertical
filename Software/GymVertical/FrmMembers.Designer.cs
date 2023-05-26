@@ -30,6 +30,7 @@
         {
             this.dgvMembers = new System.Windows.Forms.DataGridView();
             this.btnUpdateMember = new System.Windows.Forms.Button();
+            this.btnInsertMember = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
             this.SuspendLayout();
             // 
@@ -53,11 +54,21 @@
             this.btnUpdateMember.UseVisualStyleBackColor = true;
             this.btnUpdateMember.Click += new System.EventHandler(this.btnUpdateMember_Click);
             // 
+            // btnInsertMember
+            // 
+            this.btnInsertMember.Location = new System.Drawing.Point(31, 412);
+            this.btnInsertMember.Name = "btnInsertMember";
+            this.btnInsertMember.Size = new System.Drawing.Size(152, 39);
+            this.btnInsertMember.TabIndex = 2;
+            this.btnInsertMember.Text = "Unesi korisnika";
+            this.btnInsertMember.UseVisualStyleBackColor = true;
+            // 
             // FrmMembers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(819, 463);
+            this.Controls.Add(this.btnInsertMember);
             this.Controls.Add(this.btnUpdateMember);
             this.Controls.Add(this.dgvMembers);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -75,5 +86,6 @@
 
         private System.Windows.Forms.DataGridView dgvMembers;
         private System.Windows.Forms.Button btnUpdateMember;
+        private System.Windows.Forms.Button btnInsertMember;
     }
 }

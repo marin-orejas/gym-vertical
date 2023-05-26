@@ -66,5 +66,14 @@ namespace GymVertical.Repositories
             return member;
         }
 
+        public static void InsertMember(Member member, string firstName, string lastName, string livingPlace, string phoneNumber, string statusGoldMember, string benefit)
+        {
+            string sql = $"INSERT INTO Members (Ime, Prezime, MjestoStanovanja, BrojMobitela, StatusZlatniClarn, Pogodnost) VALUES({firstName}, {lastName},{livingPlace}, {phoneNumber}, {statusGoldMember}, {benefit})";
+            DB.OpenConnection();
+            DB.ExecuteCommand(sql);
+            DB.CloseConnection();
+        }
+
+
     }
 }
