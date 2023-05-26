@@ -1,4 +1,5 @@
 ﻿using GymVertical.Models;
+using GymVertical.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,6 +45,7 @@ namespace GymVertical
         {
             if(rdbYes.Checked == true)
             {
+                FrmBenefits frmBenefit = MemberRepository.UpdateStatus();
                 FrmBenefits frmBenefits = new FrmBenefits();
                 frmBenefits.ShowDialog();
             }
