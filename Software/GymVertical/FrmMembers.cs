@@ -36,7 +36,12 @@ namespace GymVertical
             if (selectedMember != null)
             {
                 FrmDetails frmDetails = new FrmDetails(selectedMember);
-                frmDetails.ShowDialog();
+                DialogResult result = frmDetails.ShowDialog();
+
+                if (result == DialogResult.OK)
+                {
+                    OsvjeziDataGridView();
+                }
             }
 
         }

@@ -53,6 +53,7 @@ namespace GymVertical
             {
                 MemberRepository.UpdateStatus("NE", member.BrojKartice);
                 MemberRepository.UpdateBenefit(null, member.BrojKartice);
+                DialogResult = DialogResult.OK;
                 Close();
             }
         }
