@@ -76,7 +76,7 @@ namespace GymVertical.Repositories
 
         public static void UpdateStatus(string statusGoldMember, int cardNumber)
         {
-            string sql = $"UPDATE Members SET StatusZlatniClan = '{statusGoldMember}' WHERE BrojKartice = '{cardNumber}'";
+            string sql = $"UPDATE MembersCard SET StatusZlatniClan = '{statusGoldMember}' WHERE BrojKartice = '{cardNumber}'";
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
@@ -84,7 +84,7 @@ namespace GymVertical.Repositories
 
         public static void UpdateBenefit(string benefit, int cardNumber)
         {
-            string sql = $"UPDATE Members SET Pogodnost = '{benefit}' WHERE BrojKartice = '{cardNumber}'";
+            string sql = $"UPDATE MembersCard SET Pogodnost = '{benefit}' WHERE BrojKartice = '{cardNumber}'";
             DB.OpenConnection();
             DB.ExecuteCommand(sql);
             DB.CloseConnection();

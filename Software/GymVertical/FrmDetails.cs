@@ -43,14 +43,16 @@ namespace GymVertical
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if(rdbYes.Checked == true)
+            if (rdbYes.Checked == true)
             {
-                FrmBenefits frmBenefit = MemberRepository.UpdateStatus();
+                MemberRepository.UpdateStatus("DA", member.BrojKartice);
                 FrmBenefits frmBenefits = new FrmBenefits();
                 frmBenefits.ShowDialog();
             }
             else if(rdbNo.Checked == true)
             {
+                MemberRepository.UpdateStatus("NE", member.BrojKartice);
+                MemberRepository.UpdateBenefit(null, member.BrojKartice);
                 Close();
             }
         }
