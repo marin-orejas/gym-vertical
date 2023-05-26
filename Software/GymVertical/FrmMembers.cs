@@ -44,7 +44,17 @@ namespace GymVertical
         private void btnInsertMember_Click(object sender, EventArgs e)
         {
             FrmInsert frmInsert = new FrmInsert();
-            frmInsert.ShowDialog();
+            DialogResult result = frmInsert.ShowDialog();
+
+            if (result == DialogResult.OK)
+            {
+                OsvjeziDataGridView();
+            }
+        }
+
+        private void OsvjeziDataGridView()
+        {
+            ShowMembers();
         }
     }
 }

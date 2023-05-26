@@ -23,6 +23,8 @@ namespace GymVertical
         private void btnSave_Click(object sender, EventArgs e)
         {
             MemberRepository.InsertMember(txtFirstName.Text, txtLastName.Text, txtLivingPlace.Text, txtPhoneNumber.Text, txtStatusGoldMember.Text, txtBenefit.Text);
+            DialogResult = DialogResult.OK;
+            Close();
         }
     }
 }
