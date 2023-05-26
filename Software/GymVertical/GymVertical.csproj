@@ -87,6 +87,9 @@
     <EmbeddedResource Include="FrmDetails.resx">
       <DependentUpon>FrmDetails.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmInsert.resx">
+      <DependentUpon>FrmInsert.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>

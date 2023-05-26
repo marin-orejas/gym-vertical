@@ -62,6 +62,7 @@
             this.btnInsertMember.TabIndex = 2;
             this.btnInsertMember.Text = "Unesi korisnika";
             this.btnInsertMember.UseVisualStyleBackColor = true;
+            this.btnInsertMember.Click += new System.EventHandler(this.btnInsertMember_Click);
             // 
             // FrmMembers
             // 

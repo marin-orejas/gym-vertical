@@ -40,5 +40,11 @@ namespace GymVertical
             }
 
         }
+
+        private void btnInsertMember_Click(object sender, EventArgs e)
+        {
+            FrmInsert frmInsert = new FrmInsert();
+            frmInsert.ShowDialog();
+        }
     }
 }
