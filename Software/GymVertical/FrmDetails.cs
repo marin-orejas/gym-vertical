@@ -25,7 +25,32 @@ namespace GymVertical
             txtLivingPlace.Text = member.MjestoStanovanja;
             txtPhoneNumber.Text = member.BrojMobitela;
         }
-        
-        
+
+        private void FrmDetails_Load(object sender, EventArgs e)
+        {
+            string statusZlatniClan = member.StatusZlatniClan;
+
+            if (statusZlatniClan == "DA")
+            {
+                rdbYes.Checked = true;
+            }
+            else if (statusZlatniClan == "NE")
+            {
+                rdbNo.Checked = true;
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if(rdbYes.Checked == true)
+            {
+                FrmBenefits frmBenefits = new FrmBenefits();
+                frmBenefits.ShowDialog();
+            }
+            else if(rdbNo.Checked == true)
+            {
+                Close();
+            }
+        }
     }
 }

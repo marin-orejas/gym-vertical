@@ -50,6 +50,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FrmBenefits.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmBenefits.Designer.cs">
+      <DependentUpon>FrmBenefits.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmDetails.cs">
       <SubType>Form</SubType>
     </Compile>
