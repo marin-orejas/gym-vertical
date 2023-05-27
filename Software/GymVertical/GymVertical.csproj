@@ -84,6 +84,9 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\MemberRepository.cs" />
+    <EmbeddedResource Include="FrmBenefits.resx">
+      <DependentUpon>FrmBenefits.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmDetails.resx">
       <DependentUpon>FrmDetails.cs</DependentUpon>
     </EmbeddedResource>

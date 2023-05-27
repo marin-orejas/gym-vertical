@@ -48,6 +48,8 @@ namespace GymVertical
                 MemberRepository.UpdateStatus("DA", member.BrojKartice);
                 FrmBenefits frmBenefits = new FrmBenefits();
                 frmBenefits.ShowDialog();
+                DialogResult = DialogResult.OK;
+                Close();
             }
             else if(rdbNo.Checked == true)
             {
