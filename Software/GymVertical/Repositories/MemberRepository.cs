@@ -89,5 +89,13 @@ namespace GymVertical.Repositories
             DB.ExecuteCommand(sql);
             DB.CloseConnection();
         }
+
+        public static void DeleteMember(int cardNumber)
+        {
+            string sql = $"DELETE FROM MembersCard WHERE BrojKartice = {cardNumber};";
+            DB.OpenConnection();
+            DB.ExecuteCommand(sql);
+            DB.CloseConnection();
+        }
     }
 }

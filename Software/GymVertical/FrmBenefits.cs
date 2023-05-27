@@ -26,7 +26,8 @@ namespace GymVertical
             if(rdbMembershipDuration.Checked)
             {
                 MemberRepository.UpdateBenefit("Trening", selectedStudent);
-            }else if (rdbProteinSale.Checked)
+            }
+            else if (rdbProteinSale.Checked)
             {
                 MemberRepository.UpdateBenefit("Trajanje", selectedStudent);
             }

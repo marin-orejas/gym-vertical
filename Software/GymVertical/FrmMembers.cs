@@ -61,5 +61,11 @@ namespace GymVertical
         {
             ShowMembers();
         }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            Member selectedMember = dgvMembers.CurrentRow.DataBoundItem as Member;
+            MemberRepository.DeleteMember(selectedMember.BrojKartice);
+        }
     }
 }

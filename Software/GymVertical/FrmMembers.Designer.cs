@@ -31,6 +31,7 @@
             this.dgvMembers = new System.Windows.Forms.DataGridView();
             this.btnUpdateMember = new System.Windows.Forms.Button();
             this.btnInsertMember = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMembers)).BeginInit();
             this.SuspendLayout();
             // 
@@ -64,11 +65,22 @@
             this.btnInsertMember.UseVisualStyleBackColor = true;
             this.btnInsertMember.Click += new System.EventHandler(this.btnInsertMember_Click);
             // 
+            // btnDelete
+            // 
+            this.btnDelete.Location = new System.Drawing.Point(222, 412);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(152, 39);
+            this.btnDelete.TabIndex = 3;
+            this.btnDelete.Text = "Obriši korisnika";
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
             // FrmMembers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(819, 463);
+            this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.btnInsertMember);
             this.Controls.Add(this.btnUpdateMember);
             this.Controls.Add(this.dgvMembers);
@@ -88,5 +100,6 @@
         private System.Windows.Forms.DataGridView dgvMembers;
         private System.Windows.Forms.Button btnUpdateMember;
         private System.Windows.Forms.Button btnInsertMember;
+        private System.Windows.Forms.Button btnDelete;
     }
 }
