@@ -68,5 +68,25 @@ namespace GymVertical
             MemberRepository.DeleteMember(selectedMember.BrojKartice);
             OsvjeziDataGridView();
         }
+
+        private void SearchRows(string parametar)
+        {
+            dgvMembers.ClearSelection();
+
+            foreach (DataGridViewRow row in dgvMembers.Rows)
+            {
+
+                if (row.Cells["Ime"].Value.ToString() == parametar)
+                {
+                    row.Selected = true;
+                    break;
+                }
+            }
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            SearchRows(txtSearch.Text);
+        }
     }
 }
