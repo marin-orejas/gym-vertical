@@ -46,7 +46,7 @@ namespace GymVertical
             if (rdbYes.Checked == true)
             {
                 MemberRepository.UpdateStatus("DA", member.BrojKartice);
-                FrmBenefits frmBenefits = new FrmBenefits();
+                FrmBenefits frmBenefits = new FrmBenefits(member.BrojKartice);
                 frmBenefits.ShowDialog();
                 DialogResult = DialogResult.OK;
                 Close();

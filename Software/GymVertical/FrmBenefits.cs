@@ -1,4 +1,6 @@
-﻿using System;
+﻿using GymVertical.Models;
+using GymVertical.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +14,27 @@ namespace GymVertical
 {
     public partial class FrmBenefits : Form
     {
-        public FrmBenefits()
+        int selectedStudent;
+        public FrmBenefits(int brojKartice)
         {
+            selectedStudent = brojKartice;
             InitializeComponent();
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if(rdbMembershipDuration.Checked)
+            {
+                MemberRepository.UpdateBenefit("Trening", selectedStudent);
+            }else if (rdbProteinSale.Checked)
+            {
+                MemberRepository.UpdateBenefit("Trajanje", selectedStudent);
+            }
+            else if (rdbTreningNumber.Checked)
+            {
+                MemberRepository.UpdateBenefit("Popust", selectedStudent);
+            }
+            Close();
         }
     }
 }
