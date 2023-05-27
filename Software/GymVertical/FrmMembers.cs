@@ -66,6 +66,7 @@ namespace GymVertical
         {
             Member selectedMember = dgvMembers.CurrentRow.DataBoundItem as Member;
             MemberRepository.DeleteMember(selectedMember.BrojKartice);
+            OsvjeziDataGridView();
         }
     }
 }
