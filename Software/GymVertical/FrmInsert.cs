@@ -26,5 +26,10 @@ namespace GymVertical
             DialogResult = DialogResult.OK;
             Close();
         }
+
+        private void FrmInsert_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

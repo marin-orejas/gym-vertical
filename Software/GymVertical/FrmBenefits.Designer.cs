@@ -97,7 +97,11 @@
             this.Controls.Add(this.rdbTreningNumber);
             this.Controls.Add(this.rdbProteinSale);
             this.Controls.Add(this.rdbMembershipDuration);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "FrmBenefits";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmBenefits";
             this.ResumeLayout(false);
             this.PerformLayout();
