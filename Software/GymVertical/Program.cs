@@ -15,7 +15,7 @@ namespace GymVertical
         [STAThread]
         static void Main()
         {
-            DB.SetConfiguration("IPS23_morejas21", "morejas21", "*4#Nhr2p");
+            DB.SetConfiguration("DATABASE_NAME", "USERNAME", "PASSWORD");
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

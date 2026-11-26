@@ -1,95 +1,70 @@
-![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
-![.NET Framework](https://img.shields.io/badge/.NET%20Framework%204.8-512BD4?style=flat&logo=dotnet&logoColor=white)
-![Windows Forms](https://img.shields.io/badge/Windows%20Forms-0078D6?style=flat&logo=windows&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
-![Google Cloud SQL](https://img.shields.io/badge/Google%20Cloud%20SQL-4285F4?style=flat&logo=googlecloud&logoColor=white)
-![Visual Studio](https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat&logo=visualstudio&logoColor=white)
+# Gym Vertical
 
-# gym-vertical
+![Status: archived](https://img.shields.io/badge/status-archived-6e7781?style=flat-square)
+[![License](https://img.shields.io/github/license/marin-orejas/gym-vertical?style=flat-square)](LICENSE)
 
-Windows Forms desktop application for managing a gym, built as a student project at the Faculty of Organization and Informatics (FOI). Replaces a paper and Excel based system with a database-backed app for member registration, attendance tracking, pricing, and "golden member" status assignment.
+Desktop app for gym members in C# and Windows Forms, with a repository layer over Microsoft SQL Server.
+I built it alone for the Software Engineering course at FOI in 2023, so it runs only against the faculty database.
 
-> The project documentation (wiki, requirements, use cases, screen mockups) is in Croatian, as required by the university course.
-
----
-
-## Context
-
-| | |
-|---|---|
-| Course | Programsko inženjerstvo (Software Engineering) |
-| Year | 2023 |
-| Type | Solo student project |
-| Origin | GitHub Classroom |
-
-## Features
-
-- Member registration and management (CRUD)
-- Member details view with personal data and subscription info
-- Attendance tracking
-- "Golden member" status assignment based on visit history
-- Price management (membership tiers)
-- Subscription pause with reason
-- Card and cash payment handling
-- Excel export of member tables
-- Login and admin authentication
-- Charts and basic statistics on attendance
-
-## Architecture
-
-Classic three-layer Windows Forms app, backed by a remote Google Cloud SQL (MySQL) database.
-
-```
-GymVertical (WinForms UI) -> Repositories -> DBLayer.dll -> Google Cloud SQL (MySQL)
+```mermaid
+flowchart LR
+    Forms["5 Windows Forms"] --> Repository["MemberRepository"]
+    Repository --> DBLayer["DBLayer.dll from the course"]
+    DBLayer --> Database[("SQL Server, MembersCard table")]
 ```
 
-### Project layout
+## Highlights
 
-| Folder | Role |
+- 5 forms cover login, the member list, new members, member details and benefits.
+- `MemberRepository` holds all 6 SQL queries, so no form talks to the database directly.
+- A golden member gets 1 of 3 benefits, stored in the `MembersCard` table.
+- 2 course assignments in `docs/` specify 10 functional requirements, use cases, UML diagrams and the data model.
+
+## App
+
+The app opens with a login form for a single administrator account.
+
+| Form | What it does |
 |---|---|
-| `Software/GymVertical/` | Visual Studio solution |
-| `Software/GymVertical/` (Frm*.cs) | Windows Forms screens (Login, Members, Insert, Details, Benefits) |
-| `Software/GymVertical/Models/` | Domain model (`Member.cs`) |
-| `Software/GymVertical/Repositories/` | Data access via repository pattern (`MemberRepository.cs`) |
-| `Software/GymVertical/DLLs/` | External `DBLayer.dll` for low-level DB access |
-| `Documentation/` | ER diagram, screen mockups, supporting images |
+| `FrmLogin` | Checks the administrator name and password |
+| `FrmMembers` | Lists all members, finds a member by first name, deletes a member |
+| `FrmInsert` | Adds a member with personal data, status and benefit |
+| `FrmDetails` | Shows a member's details and sets the golden member status |
+| `FrmBenefits` | Gives a golden member a benefit |
 
-### Forms
+## Data
 
-| Form | Purpose |
+All data sits in a single table, `MembersCard`.
+`DBLayer.dll` from the course opens the connection to the faculty's SQL Server.
+
+| Column | Contents |
 |---|---|
-| `FrmLogin` | Admin login |
-| `FrmMembers` | Member list, search, Excel export |
-| `FrmInsert` | Add a new member |
-| `FrmDetails` | View and edit member details |
-| `FrmBenefits` | Manage "golden member" status and benefits |
+| `BrojKartice` | Card number, the member's ID |
+| `Ime`, `Prezime` | First and last name |
+| `MjestoStanovanja` | Town |
+| `BrojMobitela` | Phone number |
+| `StatusZlatniClan` | Golden member status, `DA` or `NE` |
+| `Pogodnost` | Benefit of a golden member |
 
 ## Tech stack
 
-| Layer | Technology |
+| Layer | Tools |
 |---|---|
-| UI | Windows Forms (.NET Framework 4.8) |
-| Language | C# |
-| Data access | Repository pattern, `DBLayer.dll` |
-| Database | MySQL on Google Cloud SQL |
-| IDE | Visual Studio |
+| Database | Microsoft SQL Server |
+| Data access | ADO.NET, `DBLayer.dll` |
+| Desktop | C#, Windows Forms, .NET Framework 4.8 |
 
-## Running the project
+## Project structure
 
-1. Clone this repository
-2. Open `Software/GymVertical/GymVertical.sln` in Visual Studio (2019 or newer)
-3. Configure the database connection in `App.config`
-4. Build and run the `GymVertical` project
+The course asked for the documentation in Croatian.
+The requirements describe more than the app does, such as Excel export and card payments.
 
-A MySQL database (local or Google Cloud SQL) is required for the app to work, with the schema matching the ER diagram in `Documentation/`.
+| Folder | Contents |
+|---|---|
+| [`Software/GymVertical/`](Software/GymVertical/) | Visual Studio solution with the forms, the model and the repository |
+| [`docs/`](docs/) | Requirements, design with UML diagrams and the data model, the course brief |
+| [`docs/images/`](docs/images/) | Screen sketches and diagrams |
 
-## Documentation
+## License
 
-The full project documentation is on the GitHub Wiki:
-
-- [Zadaća 1 — Functional and non-functional requirements](../../wiki/Zadaća-1---Sustav-upravljanja-teretanom-Gym-vertical)
-- [Zadaća 2 — Design specification (use cases, sequence and class diagrams, data model)](../../wiki/Zadaća-2---Sustav-upravljanja-teretanom-Gym-vertical)
-
-Supporting diagrams and mockups are in the [`Documentation/`](./Documentation/) folder.
-
-Original assignment specification: [`Korisnički zahtjevi - Teretana.pdf`](./Korisnički%20zahtjevi%20-%20Teretana.pdf).
+MIT, see [LICENSE](LICENSE).
